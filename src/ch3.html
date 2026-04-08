@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第3章｜如何用好提示词</title>
+  <link rel="stylesheet" href="./css/claude-course.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <small>Prompt Engineering for AI PM</small>
+        <strong>第3章｜如何用好提示词</strong>
+      </a>
+      <nav class="top-actions">
+        <a class="btn" href="./ch2.html">上一章</a>
+        <a class="btn" href="./index.html">章节目录</a>
+        <a class="btn primary" href="./ch4.html">下一章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="chapter-shell">
+    <section class="hero-panel">
+      <p class="chip">Chapter 03</p>
+      <h1>如何用好提示词</h1>
+      <p>从“凭感觉写 Prompt”升级到“可复现的工程方法”：六要素结构、MD 组织、ICL 示例、CoT 推理和迭代调试。</p>
+      <div class="meta-row">
+        <span class="chip">预计时长：30分钟</span>
+        <span class="chip">知识模块：5个</span>
+        <span class="chip">判断题：2道</span>
+        <span class="chip">实操练习：2个</span>
+      </div>
+      <nav class="toc">
+        <a href="#ch3-1">3.1 六要素结构</a>
+        <a href="#ch3-2">3.2 MD 结构化</a>
+        <a href="#ch3-3">3.3 ICL 示例技术</a>
+        <a href="#ch3-4">3.4 Chain of Thought</a>
+        <a href="#ch3-5">3.5 迭代调试方法</a>
+      </nav>
+    </section>
+
+    <section class="section-card" id="ch3-1">
+      <h3>3.1 提示词六要素结构</h3>
+      <p>一个实用 Prompt 通常包含六要素：角色、任务、背景、示例、约束、输出格式。不是全都必填，但缺失关键维度会导致模型自行假设。</p>
+      <table class="compare-table">
+        <thead><tr><th>要素</th><th>作用</th><th>是否必需</th></tr></thead>
+        <tbody>
+          <tr><td>角色 Role</td><td>激活专业视角</td><td>推荐</td></tr>
+          <tr><td>任务 Task</td><td>定义核心动作</td><td>必须</td></tr>
+          <tr><td>背景 Context</td><td>补足模型未知信息</td><td>按需</td></tr>
+          <tr><td>示例 Example</td><td>展示期望输出样式</td><td>按需</td></tr>
+          <tr><td>约束 Constraint</td><td>控制风险和跑偏</td><td>推荐</td></tr>
+          <tr><td>格式 Format</td><td>保证结果可验收</td><td>推荐</td></tr>
+        </tbody>
+      </table>
+      <div class="quiz"><strong>判断：</strong>六要素必须全部写满。<br>结论：错误。按复杂度配置，关键是防止错误假设。</div>
+    </section>
+
+    <section class="section-card" id="ch3-2">
+      <h3>3.2 使用 MD 语法提升结构清晰度</h3>
+      <p>主流模型在预训练阶段见过大量 Markdown。用标题、列表、代码块组织 Prompt，相当于给模型更清晰的结构信号。</p>
+      <div class="grid-2">
+        <article class="mini-card">
+          <h4>推荐写法</h4>
+          <ul>
+            <li>用 `#` 划分角色/任务/约束模块</li>
+            <li>用 `-` 列出并列规则</li>
+            <li>用代码块包裹不可改写内容</li>
+          </ul>
+        </article>
+        <article class="mini-card">
+          <h4>反面写法</h4>
+          <ul>
+            <li>一整段口语描述多个要求</li>
+            <li>规则层级混在一起</li>
+            <li>变量和固定文案未区分</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card" id="ch3-3">
+      <h3>3.3 ICL（In-Context Learning）示例技术</h3>
+      <p>当语言描述不足以表达目标格式时，给模型一个“输入→输出样例”往往更有效。这就是 ICL 的核心价值。</p>
+      <div class="note">规则：示例越贴近目标任务，迁移效果越好；示例越杂，模型越容易学错风格。</div>
+      <div class="grid-2">
+        <article class="mini-card">
+          <h4>推荐</h4>
+          <p>给 1~3 个代表性样例，覆盖常见与边界场景。</p>
+        </article>
+        <article class="mini-card">
+          <h4>不推荐</h4>
+          <p>堆很多相似样例，增加 token 成本却不提升质量。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card" id="ch3-4">
+      <h3>3.4 Chain of Thought：让模型先想再答</h3>
+      <p>复杂任务可要求模型先拆解步骤再输出结论，以减少逻辑跳步。对于高风险场景，应把推理痕迹用于内部校验而非直接展示给终端用户。</p>
+      <div class="warn">PM 决策点：何时让模型展示思路，何时只返回结论。取决于用户体验和风险控制。</div>
+      <ul>
+        <li>多约束推理任务：先规划再回答</li>
+        <li>简单执行任务：直接输出结果更高效</li>
+        <li>合规敏感任务：内部保留链路，外部返回可解释结论</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="ch3-5">
+      <h3>3.5 提示词迭代调试方法</h3>
+      <p>Prompt 调优不是“不断重写”，而是单变量实验：一次只改一个维度，固定评估样本，记录结果并回滚可疑改动。</p>
+      <div class="ok">
+        <strong>第三章回顾：</strong>
+        <ul class="checklist">
+          <li>用六要素搭框架，用 MD 提高清晰度</li>
+          <li>用 ICL 替代模糊描述，用 CoT 处理复杂推理</li>
+          <li>用实验方法调试 Prompt，而不是凭感觉</li>
+        </ul>
+      </div>
+      <div class="section-nav">
+        <a class="btn" href="./ch2.html">返回第2章</a>
+        <a class="btn primary" href="./ch4.html">进入第4章</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <span>文件：`src/ch3.html`</span>
+    <span>基于：`docs/content/03-how-to-prompt.md`</span>
+  </footer>
+</body>
+</html>

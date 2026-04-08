@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第6章｜System Prompt 设计实战</title>
+  <link rel="stylesheet" href="./css/claude-course.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <small>Prompt Engineering for AI PM</small>
+        <strong>第6章｜System Prompt 设计实战</strong>
+      </a>
+      <nav class="top-actions">
+        <a class="btn" href="./ch5.html">上一章</a>
+        <a class="btn" href="./index.html">章节目录</a>
+        <a class="btn primary" href="./ch7.html">下一章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="chapter-shell">
+    <section class="hero-panel">
+      <p class="chip">Chapter 06</p>
+      <h1>System Prompt 设计实战</h1>
+      <p>把“能用”升级为“工程可交付”：拆解真实初版 Prompt，定位问题，重写并建立版本化交付标准。</p>
+      <div class="meta-row">
+        <span class="chip">预计时长：20分钟</span>
+        <span class="chip">知识模块：3个</span>
+        <span class="chip">实操练习：2个</span>
+      </div>
+      <nav class="toc">
+        <a href="#ch6-1">6.1 拆解真实 Prompt</a>
+        <a href="#ch6-2">6.2 重写与对比</a>
+        <a href="#ch6-3">6.3 工程交付标准</a>
+      </nav>
+    </section>
+
+    <section class="section-card" id="ch6-1">
+      <h3>6.1 拆解一个真实 AI 产品的 System Prompt</h3>
+      <p>原始版本常见特征：角色模糊、边界缺失、格式未定义。可“跑起来”，但不可控、不可验收、不可追溯。</p>
+      <div class="grid-2">
+        <article class="mini-card">
+          <h4>原始写法（典型）</h4>
+          <p>“你是客服助手，友好专业回答问题，不知道就说不知道，用中文回答。”</p>
+        </article>
+        <article class="mini-card">
+          <h4>问题诊断</h4>
+          <ul>
+            <li>没有产品与场景边界</li>
+            <li>没有竞品/越权/越狱处理规则</li>
+            <li>没有输出结构和长度规范</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card" id="ch6-2">
+      <h3>6.2 发现问题 → 重新设计 → 对比效果</h3>
+      <p>重写要围绕六要素展开：角色、任务、上下文、示例、约束、格式。每条规则都要可测试。</p>
+      <table class="compare-table">
+        <thead><tr><th>维度</th><th>原版</th><th>重写版</th></tr></thead>
+        <tbody>
+          <tr><td>角色</td><td>“客服助手”</td><td>明确产品名、服务对象、语气定位</td></tr>
+          <tr><td>边界</td><td>无</td><td>竞品、越狱、超范围问题均有处理策略</td></tr>
+          <tr><td>输出</td><td>只要求中文</td><td>定义长度、结构、不同问题的格式模板</td></tr>
+          <tr><td>稳定性</td><td>高度波动</td><td>可重复、可评估、可迭代</td></tr>
+        </tbody>
+      </table>
+      <div class="note">实操建议：每次改版只改一个模块，配同一套测试集做 A/B 对比。</div>
+    </section>
+
+    <section class="section-card" id="ch6-3">
+      <h3>6.3 System Prompt 的工程化交付标准</h3>
+      <p>合格交付物不是一段文本，而是一套文档包：版本号、正文、变量说明、注入策略、测试用例、验收标准。</p>
+      <div class="grid-2">
+        <article class="mini-card">
+          <h4>交付包必备字段</h4>
+          <ul>
+            <li>版本信息与变更记录</li>
+            <li>Prompt 正文（静态/动态变量区分）</li>
+            <li>注入位置与 history 保留策略</li>
+            <li>测试用例与通过标准</li>
+          </ul>
+        </article>
+        <article class="mini-card">
+          <h4>协作机制</h4>
+          <ul>
+            <li>PM 负责内容逻辑和边界</li>
+            <li>工程师负责注入实现和发布</li>
+            <li>任何改动都需版本化并可回滚</li>
+          </ul>
+        </article>
+      </div>
+      <div class="quiz"><strong>判断题：</strong>System Prompt 只要能跑通 demo，就可以直接上线。<br><strong>结论：</strong>错误。必须经过版本化测试和风险场景验收。</div>
+      <div class="ok">
+        <strong>第六章回顾：</strong>
+        <ul class="checklist">
+          <li>先诊断问题，再重写结构，最后量化对比</li>
+          <li>Prompt 必须工程化交付，不能口口相传</li>
+          <li>版本治理是稳定 AI 产品行为的底层机制</li>
+        </ul>
+      </div>
+      <div class="section-nav">
+        <a class="btn" href="./ch5.html">返回第5章</a>
+        <a class="btn primary" href="./ch7.html">进入第7章</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <span>文件：`src/ch6.html`</span>
+    <span>基于：`docs/content/06-system-prompt-practice.md`</span>
+  </footer>
+</body>
+</html>
