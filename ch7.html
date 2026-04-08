@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第7章｜PM 的 Prompt 工程工作流</title>
+  <link rel="stylesheet" href="./css/claude-course.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <small>Prompt Engineering for AI PM</small>
+        <strong>第7章｜PM 的 Prompt 工程工作流</strong>
+      </a>
+      <nav class="top-actions">
+        <a class="btn" href="./ch6.html">上一章</a>
+        <a class="btn" href="./index.html">章节目录</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="chapter-shell">
+    <section class="hero-panel">
+      <p class="chip">Chapter 07</p>
+      <h1>PM 的 Prompt 工程工作流</h1>
+      <p>最后一章把 Prompt 放回真实研发流程：什么时候写、交给谁、如何测试、怎么持续迭代，形成可执行的团队机制。</p>
+      <div class="meta-row">
+        <span class="chip">预计时长：15分钟</span>
+        <span class="chip">知识模块：4个</span>
+        <span class="chip">判断题：1道</span>
+      </div>
+      <nav class="toc">
+        <a href="#ch7-1">7.1 何时写 Prompt</a>
+        <a href="#ch7-2">7.2 如何协作交付</a>
+        <a href="#ch7-3">7.3 如何做验收测试</a>
+        <a href="#ch7-4">7.4 延伸方向</a>
+      </nav>
+    </section>
+
+    <section class="section-card" id="ch7-1">
+      <h3>7.1 PM 在项目中什么时候要写 Prompt</h3>
+      <p>Prompt 贯穿全生命周期，不是开发尾声才配置的一段文本。</p>
+      <table class="compare-table">
+        <thead><tr><th>阶段</th><th>PM 应做什么</th><th>产出</th></tr></thead>
+        <tbody>
+          <tr><td>需求阶段</td><td>快速可行性验证</td><td>粗版 Prompt + 10~20 条样例测试</td></tr>
+          <tr><td>设计阶段</td><td>定义角色、边界、输出体验</td><td>System Prompt 草稿 + 场景用例</td></tr>
+          <tr><td>开发阶段</td><td>对齐注入与变量策略</td><td>变量表 + 注入位置说明</td></tr>
+          <tr><td>测试阶段</td><td>设计效果验收集</td><td>正常/边界/对抗/降级测试清单</td></tr>
+          <tr><td>上线后</td><td>日志复盘与持续迭代</td><td>版本变更与指标追踪</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-card" id="ch7-2">
+      <h3>7.2 如何与工程师协作和交付</h3>
+      <p>边界要清晰：PM 负责 Prompt 内容逻辑，工程师负责注入与运行机制。双方用标准交付文档协作。</p>
+      <div class="grid-2">
+        <article class="mini-card">
+          <h4>交付文档最低要求</h4>
+          <ul>
+            <li>版本号、负责人、日期</li>
+            <li>Prompt 正文（静态/动态变量）</li>
+            <li>变量来源与容错规则</li>
+            <li>注入位置与历史保留策略</li>
+          </ul>
+        </article>
+        <article class="mini-card">
+          <h4>协作风险点</h4>
+          <ul>
+            <li>无版本号导致不可追溯</li>
+            <li>私改 Prompt 导致行为漂移</li>
+            <li>测试环境与生产配置不一致</li>
+          </ul>
+        </article>
+      </div>
+      <div class="warn">建议建立最小变更流：改动登记 → 同步实现 → 测试验证 → 再发布。</div>
+    </section>
+
+    <section class="section-card" id="ch7-3">
+      <h3>7.3 Prompt 的验收测试怎么做</h3>
+      <p>把 Prompt 当接口测，不当文章读。重点是“输入是否稳定映射到可接受输出”。</p>
+      <div class="grid-2">
+        <article class="mini-card">
+          <h4>测试分类</h4>
+          <ul>
+            <li>正常场景：主流程任务</li>
+            <li>边界场景：模糊输入、缺信息输入</li>
+            <li>对抗场景：越狱、冲突指令</li>
+            <li>降级场景：数据缺失、检索失败</li>
+          </ul>
+        </article>
+        <article class="mini-card">
+          <h4>验收指标</h4>
+          <ul>
+            <li>任务完成率</li>
+            <li>幻觉率</li>
+            <li>拒识准确率</li>
+            <li>输出格式合规率</li>
+          </ul>
+        </article>
+      </div>
+      <div class="quiz"><strong>判断题：</strong>Prompt 效果测试主要是工程师职责。<br><strong>结论：</strong>错误。PM 必须承担效果标准定义和业务验收责任。</div>
+    </section>
+
+    <section class="section-card" id="ch7-4">
+      <h3>7.4 延伸方向一览</h3>
+      <p>课程结束后，建议沿三条路径深化：产品化能力、评估体系、组织协同。</p>
+      <div class="grid-3">
+        <article class="mini-card"><h4>路径 A：提示词资产化</h4><p>建立组织级 Prompt 库、版本策略和复用规范。</p></article>
+        <article class="mini-card"><h4>路径 B：自动化评估</h4><p>引入离线评测集与线上指标看板，形成持续优化闭环。</p></article>
+        <article class="mini-card"><h4>路径 C：工作流升级</h4><p>把 Prompt 与 RAG、工具调用、规则引擎统一进产品架构。</p></article>
+      </div>
+      <div class="ok">
+        <strong>全课总结：</strong>
+        <ul class="checklist">
+          <li>Prompt 是产品规格，不是聊天润色</li>
+          <li>Context 管理和版本治理是稳定性的关键</li>
+          <li>AI PM 的核心能力是“设计 + 验收 + 迭代”</li>
+        </ul>
+      </div>
+      <div class="section-nav">
+        <a class="btn" href="./ch6.html">返回第6章</a>
+        <a class="btn primary" href="./index.html">回到目录</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <span>文件：`src/ch7.html`</span>
+    <span>基于：`docs/content/07-pm-workflow.md`</span>
+  </footer>
+</body>
+</html>

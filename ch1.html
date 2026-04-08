@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第1章｜为什么要有提示词</title>
+  <link rel="stylesheet" href="./css/claude-course.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <small>Prompt Engineering for AI PM</small>
+        <strong>第1章｜为什么要有提示词</strong>
+      </a>
+      <nav class="top-actions">
+        <a class="btn" href="./index.html">章节目录</a>
+        <a class="btn primary" href="./ch2.html">下一章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="chapter-shell">
+    <section class="hero-panel">
+      <p class="chip">Chapter 01</p>
+      <h1>为什么要有提示词</h1>
+      <p>这一章建立关键心智模型：模型不是“理解你”，而是在“预测下一个 Token”。Prompt 的价值，是把预测空间收敛到你的业务目标。</p>
+      <div class="meta-row">
+        <span class="chip">预计时长：15分钟</span>
+        <span class="chip">知识模块：5个</span>
+        <span class="chip">判断题：2道</span>
+        <span class="chip">实操练习：1个</span>
+      </div>
+      <nav class="toc" aria-label="小节目录">
+        <a href="#ch1-1">1.1 LLM 如何工作</a>
+        <a href="#ch1-2">1.2 模型如何训练</a>
+        <a href="#ch1-3">1.3 为什么需要 Prompt</a>
+        <a href="#ch1-4">1.4 Prompt 的本质</a>
+        <a href="#ch1-5">1.5 质量差距来源</a>
+      </nav>
+    </section>
+
+    <section class="section-card" id="ch1-1">
+      <h3>1.1 LLM 是怎么工作的</h3>
+      <p>LLM 的底层任务是自回归生成：给定上下文，计算下一个 Token 的概率分布并采样，再拼回序列继续预测。</p>
+      <div class="grid-2">
+        <article class="mini-card">
+          <h4>Token 视角</h4>
+          <p>模型处理的是 Token ID，不是人类语言本身。中文 Token 密度通常更高，直接影响上下文成本和长度。</p>
+        </article>
+        <article class="mini-card">
+          <h4>概率生成</h4>
+          <p>同一个问题的轻微差异，常来自采样策略（如 Temperature / Top-p），不是系统“坏了”。</p>
+        </article>
+      </div>
+      <div class="note">类比：你看到的是“答案文本”，模型看到的是“下一步概率计算”。</div>
+    </section>
+
+    <section class="section-card" id="ch1-2">
+      <h3>1.2 模型是怎么被训练出来的</h3>
+      <p>模型能力来自三阶段：预训练学分布，SFT 学指令对齐，RLHF 学人类偏好。Prompt 写法必须顺应这三层能力形成机制。</p>
+      <table class="compare-table">
+        <thead>
+          <tr><th>阶段</th><th>目标</th><th>对 PM 的意义</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Pre-training</td><td>学习语言与世界知识分布</td><td>模型“见过很多”，但不代表懂你的场景</td></tr>
+          <tr><td>SFT</td><td>学习“指令 → 回答”映射</td><td>明确任务描述能显著提升稳定性</td></tr>
+          <tr><td>RLHF</td><td>对齐偏好与安全边界</td><td>系统约束写得越清楚，输出越可控</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-card" id="ch1-3">
+      <h3>1.3 为什么模型需要 Prompt</h3>
+      <p>模型只有能力，没有目标。Prompt 的作用是把“能做很多事”的通用能力，映射到“这次要做什么”的具体任务。</p>
+      <div class="warn">没有 Prompt，本质上是让模型自由脑补；有 Prompt，才是给模型任务边界和验收标准。</div>
+      <ul>
+        <li>角色定义：限定回答视角</li>
+        <li>任务描述：限定动作目标</li>
+        <li>约束格式：限定输出结果形态</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="ch1-4">
+      <h3>1.4 Prompt 的本质是什么</h3>
+      <p>Prompt 不是“聊得漂亮”，而是“规格写得完整”。每加一条有效约束，模型可选输出空间就收缩一层。</p>
+      <div class="grid-2">
+        <article class="mini-card">
+          <h4>用户视角</h4>
+          <p>“我在跟 AI 说话。”</p>
+        </article>
+        <article class="mini-card">
+          <h4>PM 视角</h4>
+          <p>“我在给模型写接口契约。”</p>
+        </article>
+      </div>
+      <div class="quiz"><strong>判断：</strong>Prompt 越长越好。<br>结论：错误。关键是信息有效密度，不是长度。</div>
+    </section>
+
+    <section class="section-card" id="ch1-5">
+      <h3>1.5 为什么 Prompt 质量差距这么大</h3>
+      <p>差距来自是否把关键变量显式写出。你不写，模型就会按训练先验替你补全，最终出现“看起来对、实际偏”。</p>
+      <div class="grid-2">
+        <article class="mini-card">
+          <h4>模糊 Prompt</h4>
+          <p>“帮我做个竞品分析。”</p>
+        </article>
+        <article class="mini-card">
+          <h4>工程化 Prompt</h4>
+          <p>“以 B2B PM 视角，按功能/定价/定位输出表格，最后给结论与风险。”</p>
+        </article>
+      </div>
+      <div class="ok">
+        <strong>第一章回顾：</strong>
+        <ul class="checklist">
+          <li>模型按概率生成，不按“理解”工作</li>
+          <li>Prompt 是约束系统，不是文案润色</li>
+          <li>清晰结构比“更礼貌”更能提升质量</li>
+        </ul>
+      </div>
+      <div class="section-nav">
+        <a class="btn" href="./index.html">返回目录</a>
+        <a class="btn primary" href="./ch2.html">进入第2章</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <span>文件：`src/ch1.html`</span>
+    <span>风格：Claude-inspired</span>
+  </footer>
+</body>
+</html>

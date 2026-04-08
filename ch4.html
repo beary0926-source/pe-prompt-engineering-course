@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第4章｜用好提示词的四个象限</title>
+  <link rel="stylesheet" href="./css/claude-course.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <small>Prompt Engineering for AI PM</small>
+        <strong>第4章｜用好提示词的四个象限</strong>
+      </a>
+      <nav class="top-actions">
+        <a class="btn" href="./ch3.html">上一章</a>
+        <a class="btn" href="./index.html">章节目录</a>
+        <a class="btn primary" href="./ch5.html">下一章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="chapter-shell">
+    <section class="hero-panel">
+      <p class="chip">Chapter 04</p>
+      <h1>四个象限：先判断，再写 Prompt</h1>
+      <p>维度一：AI 是否知道；维度二：我是否知道。不同象限对应完全不同的策略、风险和验收方法。</p>
+      <div class="meta-row">
+        <span class="chip">预计时长：20分钟</span>
+        <span class="chip">知识模块：5个</span>
+        <span class="chip">判断题：1道</span>
+      </div>
+      <nav class="toc">
+        <a href="#ch4-intro">象限导入</a>
+        <a href="#ch4-1">4.1 AI知/我知</a>
+        <a href="#ch4-2">4.2 AI知/我不知</a>
+        <a href="#ch4-3">4.3 我知/AI不知</a>
+        <a href="#ch4-4">4.4 都不知</a>
+        <a href="#ch4-5">4.5 动态切换</a>
+      </nav>
+    </section>
+
+    <section class="section-card" id="ch4-intro">
+      <h3>象限概念导入</h3>
+      <p>“AI 知不知道”本质是训练语料覆盖问题；“我知不知道”本质是业务判断力和验证能力问题。两者交叉，决定你该把 Prompt 写成“执行器、向导、知识注入器还是风险兜底器”。</p>
+      <table class="compare-table">
+        <thead><tr><th>我\AI</th><th>AI 知道</th><th>AI 不知道</th></tr></thead>
+        <tbody>
+          <tr><td>我知道</td><td>4.1 验证与提效</td><td>4.3 注入与增强</td></tr>
+          <tr><td>我不知道</td><td>4.2 探索与学习</td><td>4.4 边界与兜底</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-card" id="ch4-1">
+      <h3>4.1 AI 知道、我也知道：验证与提效</h3>
+      <p>这是效率象限。重点不是“教模型知识”，而是“压缩格式成本 + 业务验收”。</p>
+      <ul>
+        <li>输出格式尽量结构化，减少模型自由发挥空间</li>
+        <li>关键事实必须复核，不因“看起来合理”跳过验收</li>
+        <li>优先把 AI 用作加速器，而不是替代判断</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="ch4-2">
+      <h3>4.2 AI 知道、我不知道：探索与学习</h3>
+      <p>这是幻觉高风险象限。你缺乏领域知识，难以识别错误，因此必须在 Prompt 中要求模型显式表达不确定性。</p>
+      <div class="grid-2">
+        <article class="mini-card">
+          <h4>推荐约束</h4>
+          <ul>
+            <li>先声明信息时效</li>
+            <li>给每条结论标注置信度</li>
+            <li>不确定信息明确标记“待验证”</li>
+          </ul>
+        </article>
+        <article class="mini-card">
+          <h4>验收动作</h4>
+          <ul>
+            <li>二次查证关键数据和法规内容</li>
+            <li>要求提供可检索来源方向</li>
+            <li>把回答当线索，不当结论</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card" id="ch4-3">
+      <h3>4.3 我知道、AI 不知道：注入与增强</h3>
+      <p>这是 PM 价值最大的象限。模型无你的私有知识，必须把业务背景、术语定义、规则边界结构化注入 Context。</p>
+      <div class="ok">高价值动作：把“组织内隐知识”转成可被模型消费的上下文资产。</div>
+      <ul>
+        <li>把内部规则写成清单，而不是长段叙述</li>
+        <li>关键信息放在高权重位置（系统前段或用户末段）</li>
+        <li>对外部输入设置冲突处理优先级</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="ch4-4">
+      <h3>4.4 AI 不知道、我也不知道：边界与兜底</h3>
+      <p>这是不确定性最高的象限。目标不应是“强行给答案”，而是给出下一步动作建议：补数据、找专家、收集证据、明确假设。</p>
+      <div class="warn">错误做法：追问直到模型编造。正确做法：建立降级路径与人工接管条件。</div>
+      <div class="quiz"><strong>判断题：</strong>只要不断追问，模型最终一定能给出可靠答案。<br><strong>结论：</strong>错误。</div>
+    </section>
+
+    <section class="section-card" id="ch4-5">
+      <h3>4.5 象限的动态性</h3>
+      <p>同一任务会随着资料补充和团队学习发生象限迁移。成熟团队会把“探索象限”逐步迁移到“验证象限”，把临时知识沉淀为可复用 Prompt 资产。</p>
+      <div class="ok">
+        <strong>第四章回顾：</strong>
+        <ul class="checklist">
+          <li>先判断象限，再决定 Prompt 策略</li>
+          <li>高风险象限优先做验证和兜底，不追求一次完美回答</li>
+          <li>持续把经验沉淀成可复用的系统规则</li>
+        </ul>
+      </div>
+      <div class="section-nav">
+        <a class="btn" href="./ch3.html">返回第3章</a>
+        <a class="btn primary" href="./ch5.html">进入第5章</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <span>文件：`src/ch4.html`</span>
+    <span>基于：`docs/content/04-four-quadrants.md`</span>
+  </footer>
+</body>
+</html>

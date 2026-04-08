@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt Engineering · 第1章（Claude 风格）</title>
+  <link rel="stylesheet" href="./css/claude-ch1.css">
+</head>
+<body>
+  <header class="hero" id="top">
+    <p class="eyebrow">Prompt Engineering for AI PM</p>
+    <h1>第1章 · 为什么要有提示词</h1>
+    <p class="lead">
+      这章先建立一个最关键心智模型：LLM 不是在“理解你”，它在“预测下一个 Token”。
+      Prompt 的价值，是把这个预测空间收敛到你要的方向。
+    </p>
+    <nav class="toc" aria-label="章节目录">
+      <a href="#ch1-1">1.1 LLM 怎么工作</a>
+      <a href="#ch1-2">1.2 模型怎么训练</a>
+      <a href="#ch1-3">1.3 为什么需要 Prompt</a>
+      <a href="#ch1-4">1.4 Prompt 的本质</a>
+      <a href="#ch1-5">1.5 质量差距来源</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card" id="ch1-1">
+      <h2>1.1 LLM 是怎么工作的</h2>
+      <p>
+        模型看到的不是文字，而是 Token 序列。它每一步都在算“下一个 Token 的概率分布”，再按策略采样。
+        所以你看到的是语言，模型在做的是概率计算。
+      </p>
+      <blockquote>
+        🎬 场景：你问同一个问题两次，答案略有不同。这通常不是 Bug，而是采样机制造成的正常波动。
+      </blockquote>
+      <div class="grid-2">
+        <article class="panel">
+          <h3>Token 切分</h3>
+          <p>“今天天气真好”在模型里可能被切成多个 Token，而不是 7 个字整体处理。</p>
+        </article>
+        <article class="panel">
+          <h3>采样控制</h3>
+          <p>Temperature 越低越稳定，越高越发散。它是产品参数，不是用户临时设置。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card" id="ch1-2">
+      <h2>1.2 模型是怎么被训练出来的</h2>
+      <p>
+        预训练给模型世界知识，SFT 教会它按指令回答，RLHF 让它更像“人类偏好”的回答者。
+        这就是为什么清晰结构化 Prompt 通常更有效。
+      </p>
+      <div class="timeline">
+        <div><strong>Pre-training</strong><span>建立语言与知识分布</span></div>
+        <div><strong>SFT</strong><span>学会“指令 → 回答”映射</span></div>
+        <div><strong>RLHF</strong><span>对齐人类偏好与安全边界</span></div>
+      </div>
+    </section>
+
+    <section class="card" id="ch1-3">
+      <h2>1.3 为什么模型需要 Prompt</h2>
+      <p>
+        模型有能力但没有目标。Prompt 就像任务单：你不写清楚，模型就按统计先验帮你“脑补”。
+      </p>
+      <p class="decision">
+        PM 决策点：把 Prompt 当规格文档，不当聊天输入。角色、任务、约束、格式都属于产品设计。
+      </p>
+    </section>
+
+    <section class="card" id="ch1-4">
+      <h2>1.4 Prompt 的本质是什么</h2>
+      <p>
+        Prompt 是“上下文激活器”。每增加一个条件，模型可选的输出空间就缩小一层。
+      </p>
+      <div class="rings-wrap">
+        <div class="rings" aria-hidden="true">
+          <span class="r1"></span>
+          <span class="r2"></span>
+          <span class="r3"></span>
+          <span class="r4"></span>
+          <span class="center">目标输出</span>
+        </div>
+        <ul>
+          <li>无 Prompt：输出空间最大</li>
+          <li>加角色：限定回答视角</li>
+          <li>加任务：限定问题范围</li>
+          <li>加格式和约束：可直接验收</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card" id="ch1-5">
+      <h2>1.5 为什么 Prompt 质量差距这么大</h2>
+      <p>
+        差距不在“文字优美”，而在“信息是否可执行”。你没定义的地方，模型一定替你做决定。
+      </p>
+      <div class="grid-2">
+        <article class="panel bad">
+          <h3>模糊版</h3>
+          <pre>帮我做一个竞品分析</pre>
+        </article>
+        <article class="panel good">
+          <h3>精确版</h3>
+          <pre>角色 + 对象 + 维度 + 输出格式 + 结论要求</pre>
+        </article>
+      </div>
+      <details class="qa">
+        <summary>判断题：信息不完整时模型会先停下来问你吗？</summary>
+        <p><strong>不会。</strong>它会继续预测并脑补，所以关键条件要提前写入 Prompt。</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="#top">返回顶部</a>
+    <span>Claude-inspired DESIGN language preview</span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第2章｜提示词的分类</title>
+  <link rel="stylesheet" href="./css/claude-course.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <small>Prompt Engineering for AI PM</small>
+        <strong>第2章｜提示词的分类</strong>
+      </a>
+      <nav class="top-actions">
+        <a class="btn" href="./ch1.html">上一章</a>
+        <a class="btn" href="./index.html">章节目录</a>
+        <a class="btn primary" href="./ch3.html">下一章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="chapter-shell">
+    <section class="hero-panel">
+      <p class="chip">Chapter 02</p>
+      <h1>提示词的分类</h1>
+      <p>一次 AI 对话不是单一 Prompt，而是多层输入协作：用户层、系统层、助手预设层共同决定输出边界和风格。</p>
+      <div class="meta-row">
+        <span class="chip">预计时长：15分钟</span>
+        <span class="chip">知识模块：4个</span>
+        <span class="chip">判断题：1道</span>
+        <span class="chip">实操练习：1个</span>
+      </div>
+      <nav class="toc">
+        <a href="#ch2-1">2.1 用户提示词</a>
+        <a href="#ch2-2">2.2 系统提示词</a>
+        <a href="#ch2-3">2.3 助手预设</a>
+        <a href="#ch2-4">2.4 协作关系与优先级</a>
+      </nav>
+    </section>
+
+    <section class="section-card" id="ch2-1">
+      <h3>2.1 用户提示词（User Prompt）</h3>
+      <p>User Prompt 是用户每轮实时输入，具有强随机性和不可预测性，是产品中最不稳定但最关键的输入源。</p>
+      <div class="grid-3">
+        <article class="mini-card"><h4>实时性</h4><p>每一轮即时产生，难以预设。</p></article>
+        <article class="mini-card"><h4>多样性</h4><p>同一需求有上百种表达方式。</p></article>
+        <article class="mini-card"><h4>不可控</h4><p>必须通过系统策略兜底，而不是期待用户总是问得准。</p></article>
+      </div>
+      <div class="note">PM 重点：设计“模糊输入如何澄清”的交互，不是要求用户一次说完所有信息。</div>
+    </section>
+
+    <section class="section-card" id="ch2-2">
+      <h3>2.2 系统提示词（System Prompt）</h3>
+      <p>System Prompt 是产品方预注入的隐藏指令层，决定 AI 的角色、能力边界、行为约束和输出规范。</p>
+      <table class="compare-table">
+        <thead><tr><th>模块</th><th>作用</th><th>示例</th></tr></thead>
+        <tbody>
+          <tr><td>角色定义</td><td>确定人格和专业视角</td><td>“你是 HubLink 工单助手”</td></tr>
+          <tr><td>能力范围</td><td>限制回答领域</td><td>“只回答工单系统相关问题”</td></tr>
+          <tr><td>行为约束</td><td>处理风险与越权请求</td><td>“不评价竞品，不编造内部信息”</td></tr>
+          <tr><td>输出规范</td><td>提升稳定可读性</td><td>“中文，200字内，步骤用有序列表”</td></tr>
+        </tbody>
+      </table>
+      <div class="warn">System Prompt 写得模糊，产品行为就会漂移；它是 AI 产品最核心的“隐形规格”。</div>
+    </section>
+
+    <section class="section-card" id="ch2-3">
+      <h3>2.3 助手预设（Assistant Pre-fill）</h3>
+      <p>Assistant Pre-fill 是在用户轮次前，系统先放入一段 `assistant` 消息作为输出示范，常用于固定开头、格式模板或口径对齐。</p>
+      <div class="grid-2">
+        <article class="mini-card">
+          <h4>适合场景</h4>
+          <ul>
+            <li>邮件、公告、报告模板化输出</li>
+            <li>需要固定字段顺序的结构化响应</li>
+            <li>需稳定语气的客服/销售场景</li>
+          </ul>
+        </article>
+        <article class="mini-card">
+          <h4>风险提醒</h4>
+          <ul>
+            <li>预设过强会挤占用户表达空间</li>
+            <li>模板与真实需求冲突时会降低可用性</li>
+            <li>需持续用真实日志修正模板</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card" id="ch2-4">
+      <h3>2.4 三者协作关系与优先级</h3>
+      <p>在默认策略下，System 层约束全局边界，User 层驱动本轮任务，Assistant Pre-fill 提供格式倾向。三者冲突时，需要产品规则显式裁决。</p>
+      <div class="quiz">
+        <strong>判断题：</strong>只要用户要求足够强烈，就一定能覆盖系统限制。<br>
+        <strong>结论：</strong>错误。合规产品应优先遵守系统策略和安全边界。
+      </div>
+      <div class="ok">
+        <strong>第二章回顾：</strong>
+        <ul class="checklist">
+          <li>User Prompt 是输入变量，System Prompt 是产品规格</li>
+          <li>Assistant Pre-fill 是输出倾向器，不是替代用户</li>
+          <li>PM 要设计冲突裁决规则，而不是只写“友好回复”</li>
+        </ul>
+      </div>
+      <div class="section-nav">
+        <a class="btn" href="./ch1.html">返回第1章</a>
+        <a class="btn primary" href="./ch3.html">进入第3章</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <span>文件：`src/ch2.html`</span>
+    <span>基于：`docs/content/02-prompt-types.md`</span>
+  </footer>
+</body>
+</html>

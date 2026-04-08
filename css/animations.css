@@ -1,0 +1,39 @@
+.reveal {
+  opacity: 0;
+  transform: translateY(22px) scale(0.99);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.hero {
+  animation: heroRise 0.7s ease both;
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.visual-card,
+.quiz-item,
+.accordion {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.visual-card:hover,
+.quiz-item:hover,
+.accordion:hover {
+  transform: translateY(-2px);
+  border-color: #4c76a6;
+  box-shadow: 0 10px 26px rgba(4, 12, 25, 0.35);
+}

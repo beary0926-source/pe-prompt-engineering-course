@@ -1,0 +1,56 @@
+@media (min-width: 768px) and (max-width: 1023px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .content {
+    margin-left: 0;
+    padding-top: 72px;
+  }
+
+  .mobile-menu-btn {
+    display: block;
+  }
+}
+
+@media (max-width: 767px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .content {
+    margin-left: 0;
+    padding: 68px 12px 24px;
+  }
+
+  .mobile-menu-btn {
+    display: block;
+  }
+
+  .hero,
+  .chapter-block {
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .visual-grid,
+  .quiz-list,
+  .rlhf-flow,
+  .temp-compare {
+    grid-template-columns: 1fr;
+  }
+
+  .concentric {
+    height: 240px;
+  }
+
+  .concentric-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .concentric .ring-1 { width: 220px; height: 220px; }
+  .concentric .ring-2 { width: 178px; height: 178px; }
+  .concentric .ring-3 { width: 138px; height: 138px; }
+  .concentric .ring-4 { width: 98px; height: 98px; }
+  .concentric .ring-5 { width: 58px; height: 58px; }
+}

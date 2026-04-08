@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第5章｜Context 工程</title>
+  <link rel="stylesheet" href="./css/claude-course.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <small>Prompt Engineering for AI PM</small>
+        <strong>第5章｜Context 工程</strong>
+      </a>
+      <nav class="top-actions">
+        <a class="btn" href="./ch4.html">上一章</a>
+        <a class="btn" href="./index.html">章节目录</a>
+        <a class="btn primary" href="./ch6.html">下一章</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="chapter-shell">
+    <section class="hero-panel">
+      <p class="chip">Chapter 05</p>
+      <h1>Context 工程</h1>
+      <p>Prompt 只是 Context 的一部分。你需要把“窗口容量、四层结构、位置权重、失效兜底”当成产品设计变量，而不是底层细节。</p>
+      <div class="meta-row">
+        <span class="chip">预计时长：25分钟</span>
+        <span class="chip">知识模块：5个</span>
+        <span class="chip">判断题：2道</span>
+      </div>
+      <nav class="toc">
+        <a href="#ch5-1">5.1 Context Window</a>
+        <a href="#ch5-2">5.2 四层结构</a>
+        <a href="#ch5-3">5.3 位置即权重</a>
+        <a href="#ch5-4">5.4 失效场景与应对</a>
+        <a href="#ch5-5">5.5 PM 设计视角</a>
+      </nav>
+    </section>
+
+    <section class="section-card" id="ch5-1">
+      <h3>5.1 什么是 Context Window</h3>
+      <p>Context Window 是单次推理可处理的最大 Token 数。超过上限后，模型通常会遗忘最早内容，导致“长对话变傻”。</p>
+      <table class="compare-table">
+        <thead><tr><th>模型（示例）</th><th>窗口规模</th><th>约等于中文容量</th></tr></thead>
+        <tbody>
+          <tr><td>GPT-4o</td><td>128K</td><td>约 6~8 万字</td></tr>
+          <tr><td>Claude 3.5 Sonnet</td><td>200K</td><td>约 10 万字</td></tr>
+          <tr><td>Gemini 1.5 Pro</td><td>1M</td><td>更长文本场景</td></tr>
+        </tbody>
+      </table>
+      <div class="warn">窗口越大不等于越省心：成本更高、注意力更分散、管理复杂度更高。</div>
+    </section>
+
+    <section class="section-card" id="ch5-2">
+      <h3>5.2 Context 的四个组成层</h3>
+      <p>一次对话里的上下文通常来自四层：System、History、Retrieved、User。四层稳定性和增长模式不同，管理策略也不同。</p>
+      <div class="grid-2">
+        <article class="mini-card">
+          <h4>System（稳定底座）</h4>
+          <p>定义角色与约束，通常固定，必须精简且高密度。</p>
+        </article>
+        <article class="mini-card">
+          <h4>History（动态增长）</h4>
+          <p>最大溢出风险来源，必须控制轮数和摘要策略。</p>
+        </article>
+        <article class="mini-card">
+          <h4>Retrieved（按需注入）</h4>
+          <p>用于 RAG 场景，重点是相关性和片段长度。</p>
+        </article>
+        <article class="mini-card">
+          <h4>User（实时输入）</h4>
+          <p>最不稳定但最直接影响当轮输出，需有澄清引导。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card" id="ch5-3">
+      <h3>5.3 信息放在哪里影响效果：位置即权重</h3>
+      <p>长上下文下常见“首因效应 + 近因效应 + 中间遗忘”。同样内容放在不同位置，效果会明显不同。</p>
+      <table class="compare-table">
+        <thead><tr><th>信息类型</th><th>建议位置</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>核心禁止项</td><td>System 开头</td><td>首因效应，长期生效</td></tr>
+          <tr><td>角色与风格</td><td>System 前段</td><td>贯穿全程</td></tr>
+          <tr><td>检索片段</td><td>User 问题前后邻近</td><td>提升当轮相关性</td></tr>
+          <tr><td>当前问题</td><td>上下文末端</td><td>近因效应最强</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-card" id="ch5-4">
+      <h3>5.4 Context 常见失效场景与应对</h3>
+      <div class="grid-2">
+        <article class="mini-card">
+          <h4>失效 1：历史堆积</h4>
+          <p>表现：模型忘记最初规则。应对：轮次截断 + 摘要回写。</p>
+        </article>
+        <article class="mini-card">
+          <h4>失效 2：检索噪音</h4>
+          <p>表现：回答跑偏。应对：提高检索阈值，缩短引用片段。</p>
+        </article>
+        <article class="mini-card">
+          <h4>失效 3：冲突指令</h4>
+          <p>表现：忽左忽右。应对：明确优先级和冲突裁决语句。</p>
+        </article>
+        <article class="mini-card">
+          <h4>失效 4：成本失控</h4>
+          <p>表现：调用费用高。应对：压缩模板长度与无效历史。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card" id="ch5-5">
+      <h3>5.5 PM 视角：Context 在产品中如何设计</h3>
+      <p>Context 管理属于产品设计，不是纯工程细节。你需要把它转成可交付规范：层级、长度预算、刷新策略、异常兜底。</p>
+      <div class="ok">
+        <strong>第五章回顾：</strong>
+        <ul class="checklist">
+          <li>Context Window 是硬约束，要做容量预算</li>
+          <li>四层结构对应四套独立治理策略</li>
+          <li>位置本身就是权重，关键信息不能放中段</li>
+          <li>失效预案必须前置到方案阶段</li>
+        </ul>
+      </div>
+      <div class="section-nav">
+        <a class="btn" href="./ch4.html">返回第4章</a>
+        <a class="btn primary" href="./ch6.html">进入第6章</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <span>文件：`src/ch5.html`</span>
+    <span>基于：`docs/content/05-context-engineering.md`</span>
+  </footer>
+</body>
+</html>

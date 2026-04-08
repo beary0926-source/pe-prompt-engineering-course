@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt Engineering · 第1章（HashiCorp 风格）</title>
+  <link rel="stylesheet" href="./css/hashicorp-ch1.css">
+</head>
+<body>
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <p class="eyebrow">PROMPT ENGINEERING FOR AI PM</p>
+      <h1>第1章：为什么要有提示词</h1>
+      <p class="lead">
+        先建立一个基础但决定性的事实：模型不是“理解你”，而是在做序列预测。
+        Prompt 的核心作用，是把预测边界收敛到可验收的输出。
+      </p>
+      <nav class="toc" aria-label="章节目录">
+        <a href="#ch1-1">1.1 LLM 怎么工作</a>
+        <a href="#ch1-2">1.2 模型怎么训练</a>
+        <a href="#ch1-3">1.3 为什么需要 Prompt</a>
+        <a href="#ch1-4">1.4 Prompt 的本质</a>
+        <a href="#ch1-5">1.5 质量差距来源</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" id="ch1-1">
+      <p class="section-tag">Core Mechanism</p>
+      <h2>1.1 LLM 是怎么工作的</h2>
+      <p>模型看到的不是自然语言，而是 Token 序列。每一步都在计算“下一个 Token 的概率分布”，再按策略采样输出。</p>
+      <blockquote>
+        🎬 场景：同样问题问两次，答案略有差异。通常是采样策略导致，不是模型“情绪不稳定”。
+      </blockquote>
+      <div class="grid-2">
+        <article class="panel">
+          <h3>Token 切分</h3>
+          <p>“今天天气真好”在模型内部可能拆成多个 Token 处理，而不是整句语义整体判断。</p>
+        </article>
+        <article class="panel">
+          <h3>采样控制</h3>
+          <p>Temperature 越低越稳定，越高越发散。它属于产品参数策略，不是临时话术技巧。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card" id="ch1-2">
+      <p class="section-tag">Training Pipeline</p>
+      <h2>1.2 模型是怎么被训练出来的</h2>
+      <p>预训练提供世界知识，SFT 学会“指令 → 回答”，RLHF 对齐人类偏好与安全边界。</p>
+      <div class="timeline">
+        <div><strong>Pre-training</strong><span>学习语言模式与知识分布</span></div>
+        <div><strong>SFT</strong><span>学习指令遵循能力</span></div>
+        <div><strong>RLHF</strong><span>优化回答偏好与风险控制</span></div>
+      </div>
+    </section>
+
+    <section class="card" id="ch1-3">
+      <p class="section-tag">Prompt as Spec</p>
+      <h2>1.3 为什么模型需要 Prompt</h2>
+      <p>模型有能力但没有任务目标。Prompt 本质是任务规格，不是随意聊天输入。</p>
+      <p class="decision">
+        PM 决策点：把角色、任务、约束、格式前置写清，避免模型在关键环节靠先验“脑补”。
+      </p>
+    </section>
+
+    <section class="card" id="ch1-4">
+      <p class="section-tag">Constrained Output Space</p>
+      <h2>1.4 Prompt 的本质是什么</h2>
+      <p>每增加一条限制条件，输出空间都会被压缩。写 Prompt 就是在做“输出边界工程”。</p>
+      <div class="rings-wrap">
+        <div class="rings" aria-hidden="true">
+          <span class="r1"></span>
+          <span class="r2"></span>
+          <span class="r3"></span>
+          <span class="r4"></span>
+          <span class="center">Target</span>
+        </div>
+        <ul>
+          <li>无 Prompt：空间最大，输出最不可控</li>
+          <li>加角色：限定回答视角</li>
+          <li>加任务：限定问题边界</li>
+          <li>加格式与约束：直接进入可验收状态</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card" id="ch1-5">
+      <p class="section-tag">Quality Gap</p>
+      <h2>1.5 为什么 Prompt 质量差距这么大</h2>
+      <p>差距核心不在“词藻”，而在“可执行信息是否完整”。你没定义，模型就会替你决策。</p>
+      <div class="grid-2">
+        <article class="panel bad">
+          <h3>模糊版</h3>
+          <pre>帮我做一个竞品分析</pre>
+        </article>
+        <article class="panel good">
+          <h3>精确版</h3>
+          <pre>角色 + 对象 + 分析维度 + 输出格式 + 结论要求</pre>
+        </article>
+      </div>
+      <details class="qa">
+        <summary>判断题：信息不完整时模型会主动暂停提问吗？</summary>
+        <p><strong>不会。</strong>它会继续预测并补全，所以关键输入必须在 Prompt 里提前声明。</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="#top">返回顶部</a>
+    <span>HashiCorp-inspired DESIGN language preview</span>
+  </footer>
+</body>
+</html>
